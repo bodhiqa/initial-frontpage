@@ -69,6 +69,44 @@ body.public-site {
     font-weight: 500;
 }
 
+.public-site .login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.75rem;
+    padding: .45rem .85rem;
+    border: 1px solid var(--site-line);
+    border-radius: .3rem;
+    text-decoration: none;
+}
+
+.public-site .login-link:hover {
+    border-color: var(--site-accent);
+    background: #e8eee4;
+}
+
+.public-site .login-icon {
+    position: relative;
+    width: .8rem;
+    height: .65rem;
+    margin-top: .3rem;
+    border: 1.5px solid currentColor;
+    border-radius: .15rem;
+}
+
+.public-site .login-icon::before {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: .52rem;
+    height: .38rem;
+    border: 1.5px solid currentColor;
+    border-bottom: 0;
+    border-radius: .28rem .28rem 0 0;
+    content: "";
+    transform: translateX(-50%);
+}
+
 .public-site .home-content {
     padding-block: clamp(2.2rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
 }
@@ -123,66 +161,31 @@ body.public-site {
     background: #e8eee4;
 }
 
-.public-site .sign-in-panel {
-    scroll-margin-top: 1rem;
-    padding: clamp(1.1rem, 3vw, 2rem);
+.public-site .hero-mark {
+    display: grid;
+    aspect-ratio: 1.25;
+    place-items: center;
     border-radius: .625rem;
     background:
-        repeating-radial-gradient(ellipse at top right, transparent 0 34px, #e2f2d91a 35px 36px, transparent 37px 56px),
-        #214b3a;
-    color: #f7f6ee;
+        repeating-radial-gradient(ellipse at center, transparent 0 28px, #e2f2d91c 29px 30px, transparent 31px 46px),
+        radial-gradient(ellipse at 52% 38%, #3e7057 0%, #244e3b 57%, #17372c 100%);
 }
 
-.public-site .sign-in-panel h2 {
-    margin: 0;
-    font: 400 clamp(1.7rem, 3.5vw, 2.3rem)/1.15 Georgia, serif;
-}
-
-.public-site .sign-in-panel p {
-    margin: .4rem 0 1rem;
-    color: #e6ede0;
-}
-
-.public-site .sign-in-panel ul {
+.public-site .mark-background {
     display: grid;
-    gap: .5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    width: clamp(6.5rem, 35%, 11.5rem);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 24%;
+    background: #f4f4ea;
+    box-shadow: 0 12px 35px #101d1859;
 }
 
-.public-site .sign-in-panel a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .2rem 1rem;
-    min-height: 2.75rem;
-    padding: .62rem .8rem;
-    border: 1px solid transparent;
-    border-radius: .3rem;
-    background: #f7f6ee;
-    color: #162f25;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.public-site .sign-in-panel a span + span {
-    color: #40544a;
-    font-size: .875rem;
-    font-weight: 400;
-    overflow-wrap: anywhere;
-}
-
-.public-site .sign-in-panel a:hover {
-    border-color: #8da894;
-    background: #e8eee4;
-    text-decoration: underline;
-}
-
-.public-site .sign-in-panel a:focus-visible {
-    outline-color: #f7f6ee;
-    outline-offset: 2px;
+.public-site .mark-background img {
+    display: block;
+    width: 75%;
+    height: auto;
+    border-radius: 20%;
 }
 
 .public-site .site-footer {
@@ -244,5 +247,4 @@ body.public-site {
     .public-site .hero {
         grid-template-columns: 1fr;
     }
-
 }
