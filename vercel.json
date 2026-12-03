@@ -2,6 +2,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "initial-frontpage.vercel.app"
+        }
+      ],
+      "destination": "https://www.bodhiqa.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
