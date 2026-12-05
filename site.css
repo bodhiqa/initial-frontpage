@@ -3,15 +3,18 @@
 :root[data-site-mode="dark"] { color-scheme: dark; }
 
 .public-site {
-    --site-paper: #f7f6ee;
-    --site-ink: #162f25;
-    --site-text: #40544a;
-    --site-accent: #155b43;
-    --site-line: #d7ded2;
-    --site-hover: #e8eee4;
-    --site-switch: #e9eee6;
-    --site-selection: #fafbf6;
-    --site-switch-line: #86a193;
+    /* Keep these public surfaces aligned with the approved workspace palette. */
+    --site-paper: #fff7f0;
+    --site-ink: #513a4a;
+    --site-text: #7c6070;
+    --site-accent: #9e405a;
+    --site-line: #f0dfde;
+    --site-hover: #fbe4e7;
+    --site-switch: #fbe4e7;
+    --site-selection: #fffdfa;
+    --site-switch-line: #9e405a;
+    --site-hero-start: #ffe1c3;
+    --site-hero-end: #ffe1e9;
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -22,15 +25,17 @@
 
 @supports (color: light-dark(#000, #fff)) {
     .public-site {
-        --site-paper: light-dark(#f7f6ee, #101c17);
-        --site-ink: light-dark(#162f25, #eaf4ed);
-        --site-text: light-dark(#40544a, #b9d0c2);
-        --site-accent: light-dark(#155b43, #a4e1c2);
-        --site-line: light-dark(#d7ded2, #3b5347);
-        --site-hover: light-dark(#e8eee4, #223a2f);
-        --site-switch: light-dark(#e9eee6, #1a2c23);
-        --site-selection: light-dark(#fafbf6, #2a4235);
-        --site-switch-line: light-dark(#86a193, #739585);
+        --site-paper: light-dark(#fff7f0, #261d25);
+        --site-ink: light-dark(#513a4a, #f8e9ef);
+        --site-text: light-dark(#7c6070, #cfb9c7);
+        --site-accent: light-dark(#9e405a, #f2b3c4);
+        --site-line: light-dark(#f0dfde, #58424f);
+        --site-hover: light-dark(#fbe4e7, #4b3343);
+        --site-switch: var(--site-hover);
+        --site-selection: light-dark(#fffdfa, #322731);
+        --site-switch-line: var(--site-accent);
+        --site-hero-start: light-dark(#ffe1c3, #4c3038);
+        --site-hero-end: light-dark(#ffe1e9, #3a2c48);
     }
 }
 
@@ -239,9 +244,7 @@ body.public-site {
     aspect-ratio: 1.25;
     place-items: center;
     border-radius: .625rem;
-    background:
-        repeating-radial-gradient(ellipse at center, transparent 0 28px, #e2f2d91c 29px 30px, transparent 31px 46px),
-        radial-gradient(ellipse at 52% 38%, #3e7057 0%, #244e3b 57%, #17372c 100%);
+    background: linear-gradient(145deg, var(--site-hero-start), var(--site-hero-end));
 }
 
 .public-site .mark-background {
@@ -250,8 +253,8 @@ body.public-site {
     aspect-ratio: 1;
     place-items: center;
     border-radius: 24%;
-    background: #f4f4ea;
-    box-shadow: 0 12px 35px #101d1859;
+    background: #fffdfa;
+    box-shadow: 0 12px 35px #42233333;
 }
 
 .public-site .mark-background img {
