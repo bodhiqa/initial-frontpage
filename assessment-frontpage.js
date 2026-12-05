@@ -1,58 +1,43 @@
-import {
-    assessmentPalettes,
-    assessmentScenes,
-    defaultAccent,
-    defaultAssessmentScene,
-    mountAssessmentArt,
-} from "./assessment-art.js";
+import { mountAssessmentArt } from "./assessment-art.js";
+import { defaultFrontpageAppearance, parseFrontpageAppearance } from "./frontpage-appearance-settings.js";
 
-const page = document.querySelector(".assessment-frontpage");
-const panel = page.querySelector(".assessment-appearance");
-const colour = panel.querySelector("[data-theme-colour]");
-const animation = panel.querySelector("[data-theme-animation]");
-const motion = panel.querySelector("[data-theme-motion]");
-const systemMode = window.matchMedia("(prefers-color-scheme: dark)");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const art = mountAssessmentArt(page.querySelector("canvas.assessment-art"));
-const preferenceKey = "bodhiqa:frontpage-assessment-theme";
-const accentedOptions = new Map(assessmentPalettes.map(([hex, name]) => ["#" + hex, name]));
-let playing = true;
-
-for (const [hex, name] of accentedOptions) colour.add(new Option(name + " " + hex, hex));
-for (const [id, name] of Object.entries(assessmentScenes)) animation.add(new Option(name, id));
-
-function currentMode() {
-    const preference = document.documentElement.dataset.siteMode;
-    return preference === "dark" || (preference !== "light" && systemMode.matches) ? "dark" : "light";
-}
+const publishedAppearanceUrl = "https://work.bodhiqa.com/api/frontpage/appearance";
+const root = document.documentElement;
+const canvas = document.querySelector("canvas.assessment-art");
+const art = canvas ? mountAssessmentArt(canvas) : null;
+const systemMode = matchMedia("(prefers-color-scheme: dark)");
+let appearance = defaultFrontpageAppearance;
 
 function render() {
-    page.style.setProperty("--assessment-tone", colour.value);
-    motion.disabled = reducedMotion.matches;
-    motion.textContent = reducedMotion.matches ? "Reduced motion" : playing ? "Pause animation" : "Play animation";
-    art.update({ accent: colour.value, scene: animation.value, playing, mode: currentMode() });
+    root.dataset.siteMode = appearance.mode;
+    root.style.setProperty("--published-frontpage-tone", appearance.accent);
+    const mode = appearance.mode === "dark" || (appearance.mode === "system" && systemMode.matches)
+        ? "dark" : "light";
+    art?.update({ accent: appearance.accent, scene: appearance.scene, mode, playing: appearance.motion });
 }
 
-function save() {
+async function refreshPublishedAppearance() {
     try {
-        localStorage.setItem(preferenceKey, JSON.stringify({ accent: colour.value, scene: animation.value, playing }));
+        const response = await fetch(publishedAppearanceUrl, {
+            credentials: "omit",
+            redirect: "error",
+            referrerPolicy: "no-referrer",
+            signal: AbortSignal.timeout(2200),
+        });
+        if (!response.ok) return;
+        const published = parseFrontpageAppearance((await response.json()).appearance);
+        if (published) {
+            appearance = published;
+            render();
+        }
     } catch {
-        // The current view still supports appearance changes.
+        // Keep the last validated appearance during a publication outage.
     }
 }
 
-let saved;
-try { saved = JSON.parse(localStorage.getItem(preferenceKey) ?? "null"); } catch { saved = null; }
-colour.value = accentedOptions.has(saved?.accent) ? saved.accent : defaultAccent;
-animation.value = Object.hasOwn(assessmentScenes, saved?.scene) ? saved.scene : defaultAssessmentScene;
-playing = saved?.playing !== false;
-
-function update() { render(); save(); }
-colour.addEventListener("change", update);
-animation.addEventListener("change", update);
-motion.addEventListener("click", () => { playing = !playing; update(); });
 systemMode.addEventListener("change", render);
-reducedMotion.addEventListener("change", render);
-new MutationObserver(render).observe(document.documentElement, { attributeFilter: ["data-site-mode"] });
+addEventListener("pageshow", event => {
+    if (event.persisted) void refreshPublishedAppearance();
+});
 render();
-panel.hidden = false;
+void refreshPublishedAppearance();

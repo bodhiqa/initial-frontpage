@@ -1,5 +1,5 @@
-.public-site.assessment-frontpage {
-    --assessment-tone: #f770e5;
+.public-site.assessment-theme {
+    --assessment-tone: var(--published-frontpage-tone, #f770e5);
     --assessment-ink: #182735;
     --assessment-dark: #10161f;
     --site-paper: light-dark(#fff, color-mix(in srgb, var(--assessment-tone) 9%, var(--assessment-dark)));
@@ -16,7 +16,7 @@
     --assessment-cta-text: light-dark(#fff, #111b24);
 }
 
-.assessment-frontpage .assessment-brand-mark {
+.assessment-theme .assessment-brand-mark {
     display: grid;
     flex: none;
     place-items: center;
@@ -26,7 +26,7 @@
     background: #171c2b;
 }
 
-.assessment-frontpage .assessment-brand-mark::before {
+.assessment-theme .assessment-brand-mark::before {
     content: "";
     inline-size: 78%;
     block-size: 85%;
@@ -63,20 +63,6 @@
 }
 .assessment-frontpage .assessment-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .assessment-frontpage .assessment-illustration .assessment-brand-mark { position: absolute; inset: auto .8rem .8rem auto; }
-.assessment-frontpage .assessment-appearance { margin-top: 1.4rem; color: var(--site-text); font-size: .875rem; }
-.assessment-frontpage .assessment-appearance summary { color: var(--site-accent); cursor: pointer; width: fit-content; }
-.assessment-frontpage .assessment-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: .6rem; }
-.assessment-frontpage .assessment-controls label { display: grid; gap: .25rem; max-inline-size: 100%; }
-.assessment-frontpage .assessment-controls :is(select, button) {
-    min-block-size: 2.75rem;
-    max-inline-size: 100%;
-    padding: .3rem .6rem;
-    border: 1px solid var(--site-line);
-    border-radius: .45rem;
-    color: var(--site-ink);
-    background: var(--site-paper);
-    font: inherit;
-}
 
 @media (max-width: 38rem) {
     .assessment-frontpage .assessment-illustration { aspect-ratio: 1.43; }
