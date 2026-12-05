@@ -1,0 +1,84 @@
+.public-site.assessment-frontpage {
+    --assessment-tone: #f770e5;
+    --assessment-ink: #182735;
+    --assessment-dark: #10161f;
+    --site-paper: light-dark(#fff, color-mix(in srgb, var(--assessment-tone) 9%, var(--assessment-dark)));
+    --site-ink: light-dark(var(--assessment-ink), #f5f4f3);
+    --site-text: light-dark(#415262, #c9d0d8);
+    --site-accent: light-dark(color-mix(in srgb, var(--assessment-tone) 25%, #142332), color-mix(in srgb, var(--assessment-tone) 82%, #f5f4f3));
+    --site-line: color-mix(in srgb, var(--site-ink) 16%, transparent);
+    --site-hover: color-mix(in srgb, var(--assessment-tone) 15%, var(--site-paper));
+    --site-switch: var(--site-hover);
+    --site-selection: var(--site-paper);
+    --site-switch-line: var(--site-accent);
+    --assessment-art-bg: light-dark(color-mix(in srgb, var(--assessment-tone) 46%, #fff), color-mix(in srgb, var(--assessment-tone) 26%, var(--assessment-dark)));
+    --assessment-cta: light-dark(#172938, color-mix(in srgb, var(--assessment-tone) 78%, #f5f4f3));
+    --assessment-cta-text: light-dark(#fff, #111b24);
+}
+
+.assessment-frontpage .assessment-brand-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.3rem;
+    block-size: 2.3rem;
+    border-radius: .65rem;
+    background: #171c2b;
+}
+
+.assessment-frontpage .assessment-brand-mark::before {
+    content: "";
+    inline-size: 78%;
+    block-size: 85%;
+    background: var(--assessment-tone);
+    mask: url("/bodhiqa-mark.svg") center / 116% auto no-repeat;
+}
+
+.assessment-frontpage .hero h1 em { color: var(--site-accent); }
+.assessment-frontpage .hero-link {
+    background: var(--assessment-cta);
+    color: var(--assessment-cta-text);
+    border-color: var(--assessment-cta);
+    border-radius: .52rem;
+}
+.assessment-frontpage .hero-link:hover { text-decoration: underline; }
+.assessment-frontpage .assessment-illustration {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-inline-size: 0;
+    aspect-ratio: 1.24;
+    border: 1px solid var(--site-line);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 43% 40%, var(--assessment-art-bg), var(--site-paper));
+}
+.assessment-frontpage .assessment-illustration::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .58;
+    background: radial-gradient(circle, var(--site-line) 1px, transparent 1.2px) 0 0 / 1rem 1rem;
+    mask-image: radial-gradient(ellipse, #000 20%, transparent 83%);
+}
+.assessment-frontpage .assessment-art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.assessment-frontpage .assessment-illustration .assessment-brand-mark { position: absolute; inset: auto .8rem .8rem auto; }
+.assessment-frontpage .assessment-appearance { margin-top: 1.4rem; color: var(--site-text); font-size: .875rem; }
+.assessment-frontpage .assessment-appearance summary { color: var(--site-accent); cursor: pointer; width: fit-content; }
+.assessment-frontpage .assessment-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: .6rem; }
+.assessment-frontpage .assessment-controls label { display: grid; gap: .25rem; max-inline-size: 100%; }
+.assessment-frontpage .assessment-controls :is(select, button) {
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    padding: .3rem .6rem;
+    border: 1px solid var(--site-line);
+    border-radius: .45rem;
+    color: var(--site-ink);
+    background: var(--site-paper);
+    font: inherit;
+}
+
+@media (max-width: 38rem) {
+    .assessment-frontpage .assessment-illustration { aspect-ratio: 1.43; }
+    .assessment-frontpage .assessment-illustration .assessment-brand-mark { inset: auto .5rem .5rem auto; }
+}

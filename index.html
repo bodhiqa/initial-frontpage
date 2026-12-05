@@ -9,11 +9,13 @@
     <link rel="icon" type="image/svg+xml" href="/bodhiqa-mark.svg">
     <script src="/site-theme.js"></script>
     <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="/assessment-frontpage.css">
+    <script type="module" src="/assessment-frontpage.js"></script>
 </head>
-<body class="public-site">
+<body class="public-site assessment-frontpage">
     <header class="site-header">
         <a class="site-brand" href="/" aria-label="bodhiqa home">
-            <img src="/bodhiqa-mark.svg" alt="" width="37" height="37">
+            <span class="assessment-brand-mark" aria-hidden="true"></span>
             <span>bodhiqa</span>
         </a>
         <a class="header-link login-link" href="https://app.bodhiqa.com/sign-in">
@@ -25,16 +27,23 @@
         <section class="hero" aria-labelledby="home-title">
             <div class="hero-copy">
                 <p class="launch-label">Launching soon</p>
-                <h1 id="home-title">Made for<br>learning.</h1>
+                <h1 id="home-title">Made for<br><em>learning.</em></h1>
                 <p class="hero-description">We’re building an online space for learning and assessment. More to come as we get closer to launch.</p>
                 <a class="hero-link" href="/about">About bodhiqa</a>
             </div>
-            <div class="hero-mark" aria-hidden="true">
-                <div class="mark-background">
-                    <img src="/bodhiqa-mark.svg" alt="" width="128" height="128">
-                </div>
-            </div>
+            <figure class="assessment-illustration">
+                <canvas class="assessment-art" role="img" aria-label="Skill coverage. A six-part web represents different skills."></canvas>
+                <span class="assessment-brand-mark" aria-hidden="true"></span>
+            </figure>
         </section>
+        <details class="assessment-appearance" hidden>
+            <summary>Frontpage appearance</summary>
+            <div class="assessment-controls">
+                <label>Colour <select data-theme-colour></select></label>
+                <label>Animation <select data-theme-animation></select></label>
+                <button type="button" data-theme-motion>Pause animation</button>
+            </div>
+        </details>
     </main>
     <footer class="site-footer">
         <nav aria-label="Site information">
