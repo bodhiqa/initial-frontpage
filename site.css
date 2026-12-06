@@ -109,8 +109,8 @@ body.public-site {
 .public-site .theme-picker button {
     display: grid;
     place-items: center;
-    width: max(1.75rem, 24px);
-    height: max(1.75rem, 24px);
+    width: 28px;
+    height: 28px;
     padding: 1px;
     border: 0;
     border-radius: 50%;
